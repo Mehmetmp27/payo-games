@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mehmetmp27.github.io/payo-games/sitemap.xml
