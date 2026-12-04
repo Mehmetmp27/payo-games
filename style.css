@@ -631,6 +631,128 @@ h1, h2, h3, h4 {
 }
 .spec-table td { color: var(--text); }
 
+/* ---------- SECTOR 09 flagship ---------- */
+.hero--flag::after {
+  background: radial-gradient(circle, rgba(242, 153, 0, 0.2), transparent 62%);
+}
+.hero__title {
+  font-size: clamp(3.4rem, 8.4vw, 6.4rem);
+  line-height: 0.92;
+  margin-bottom: 10px;
+}
+.hero__title em { font-style: normal; color: var(--amber); }
+.hero__sub {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted-dim);
+  margin: 0 0 26px;
+}
+
+.store-badge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid rgba(242, 153, 0, 0.42);
+  background: linear-gradient(90deg, rgba(242, 153, 0, 0.14), rgba(242, 153, 0, 0.03));
+  border-radius: var(--r);
+  padding: 12px 18px;
+  margin: 0 0 26px;
+  max-width: 560px;
+}
+.store-badge__label {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+.store-badge__slot {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text);
+  border-left: 1px solid rgba(242, 153, 0, 0.35);
+  padding-left: 10px;
+}
+.store-badge__slot:first-of-type { border-left: 0; padding-left: 0; }
+.store-badge__amp { color: var(--muted-dim); font-size: 0.8rem; }
+
+.devices {
+  margin-top: clamp(36px, 5vw, 56px);
+}
+.devices__head { margin-bottom: 22px; }
+.devices__head h3 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  margin: 0;
+}
+.devices__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+.device {
+  background: var(--card);
+  padding: 24px 22px 26px;
+  position: relative;
+  transition: background 0.2s var(--ease);
+}
+.device:hover { background: var(--card-2); }
+.device__num {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.22em;
+  color: var(--amber);
+  margin-bottom: 12px;
+}
+.device h4 {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin: 0 0 10px;
+}
+.device p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.coming {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  margin-top: 4px;
+}
+.coming__label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted-dim);
+  margin: 0 0 4px !important;
+}
+.coming__value {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text) !important;
+  margin: 0 0 14px !important;
+}
+.spec-table--wide {
+  margin-top: clamp(32px, 4vw, 48px);
+  max-width: 720px;
+}
+
 /* ---------- Upcoming ---------- */
 .teaser {
   position: relative;
@@ -946,6 +1068,7 @@ h1, h2, h3, h4 {
   .teaser__inner { grid-template-columns: 1fr; }
   .about { grid-template-columns: 1fr; }
   .sysreq { grid-template-columns: 1fr; }
+  .devices__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .legal__layout { grid-template-columns: 1fr; }
   .legal__toc { position: static; }
   .legal__toc ol { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 6px 16px; }
@@ -988,6 +1111,10 @@ h1, h2, h3, h4 {
   .gallery__nav { width: 36px; height: 36px; }
   .mechanics { grid-template-columns: 1fr; }
   .spec-table th { width: 45%; }
+  .devices__grid { grid-template-columns: 1fr; }
+  .hero__title { font-size: 3.1rem; }
+  .store-badge { gap: 6px; padding: 12px 14px; }
+  .store-badge__slot { font-size: 0.94rem; }
   .teaser { padding: 24px 20px; }
   .hero__tag { position: static; display: inline-block; margin-top: 12px; left: auto; bottom: auto; }
   .contact-list li { flex-direction: column; align-items: flex-start; gap: 4px; }

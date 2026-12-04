@@ -1,4 +1,4 @@
-/* PAYO GAMES - site interactions (gallery, mobile nav, footer year) */
+/* PAYO GAMES - site interactions (galleries, mobile nav, footer year) */
 (function () {
   "use strict";
 
@@ -23,8 +23,88 @@
     });
   }
 
-  /* Screenshot gallery */
-  var frames = [
+  function pad(n) {
+    return n < 10 ? "0" + n : String(n);
+  }
+
+  /* Shared gallery driver: every gallery on the page passes its own frames. */
+  function initGallery(root, imageId, counterId, captionId, frames, startIndex) {
+    var image = document.getElementById(imageId);
+    var counter = document.getElementById(counterId);
+    var caption = document.getElementById(captionId);
+    if (!root || !image || !frames.length) return;
+
+    var tabs = Array.prototype.slice.call(root.querySelectorAll(".gallery__thumbs button"));
+    var prev = root.querySelector(".gallery__nav--prev");
+    var next = root.querySelector(".gallery__nav--next");
+
+    var index = Math.min(Math.max(startIndex, 0), frames.length - 1);
+
+    function show(i) {
+      index = (i + frames.length) % frames.length;
+      var frame = frames[index];
+      image.src = frame.src;
+      image.alt = frame.alt;
+      if (counter) counter.textContent = pad(index + 1) + " / " + pad(frames.length);
+      if (caption) caption.textContent = frame.caption;
+      tabs.forEach(function (tab, t) {
+        tab.setAttribute("aria-selected", t === index ? "true" : "false");
+      });
+    }
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        show(parseInt(tab.dataset.index, 10) || 0);
+      });
+    });
+    if (prev) prev.addEventListener("click", function () { show(index - 1); });
+    if (next) next.addEventListener("click", function () { show(index + 1); });
+
+    root.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { show(index - 1); }
+      if (e.key === "ArrowRight") { show(index + 1); }
+    });
+
+    show(index);
+  }
+
+  /* SECTOR 09 - flagship gallery */
+  var sector09 = [
+    {
+      src: "assets/sector09/shot_title.webp",
+      alt: "SECTOR 09 title screen \u2014 a split-face subject behind the quarantine gate window",
+      caption: "01 \u00b7 Title screen \u2014 the gate does not open for everyone"
+    },
+    {
+      src: "assets/sector09/shot_portrait.webp",
+      alt: "Shift 7 portrait scan of a subject at the gate",
+      caption: "02 \u00b7 Shift 7 \u2014 everything you approved is at the door"
+    },
+    {
+      src: "assets/sector09/shot_manual.webp",
+      alt: "The protocol manual with the standing rules for the night",
+      caption: "03 \u00b7 Protocol manual \u2014 one new standing rule every night"
+    },
+    {
+      src: "assets/sector09/shot_alarm.webp",
+      alt: "Mimic alarm \u2014 the pulse and heat traces diverge on the pad",
+      caption: "04 \u00b7 Mimic alarm \u2014 pulse and heat no longer agree"
+    },
+    {
+      src: "assets/sector09/shot_title_tr.webp",
+      alt: "Turkish title screen for SECTOR 09",
+      caption: "05 \u00b7 T\u00fcrk\u00e7e \u2014 the same gate, in Turkish"
+    },
+    {
+      src: "assets/sector09/header_460x215.webp",
+      alt: "SECTOR 09 key art",
+      caption: "06 \u00b7 Key art \u2014 night shift gate operator"
+    }
+  ];
+  initGallery(document.getElementById("gallery"), "galleryImage", "galleryCounter", "galleryCaption", sector09, 0);
+
+  /* DEADMAN'S REEL - starts on the reel machine */
+  var deadmansReel = [
     {
       src: "assets/screenshots/01_subject_dossier.webp",
       alt: "Subject Dossier screen with four playable subjects: Scavenger, Hemomancer, Saboteur and High Roller",
@@ -41,48 +121,5 @@
       caption: "03 \u00b7 Black market \u2014 contraband modules and the smelter"
     }
   ];
-
-  var gallery = document.getElementById("gallery");
-  var image = document.getElementById("galleryImage");
-  var counter = document.getElementById("galleryCounter");
-  var caption = document.getElementById("galleryCaption");
-  if (!gallery || !image) return;
-
-  var tabs = Array.prototype.slice.call(gallery.querySelectorAll(".gallery__thumbs button"));
-  var prev = gallery.querySelector(".gallery__nav--prev");
-  var next = gallery.querySelector(".gallery__nav--next");
-  var index = 1;
-
-  function pad(n) {
-    return n < 10 ? "0" + n : String(n);
-  }
-
-  function show(i) {
-    index = (i + frames.length) % frames.length;
-    var frame = frames[index];
-    image.src = frame.src;
-    image.alt = frame.alt;
-    if (counter) counter.textContent = pad(index + 1) + " / " + pad(frames.length);
-    if (caption) caption.textContent = frame.caption;
-    tabs.forEach(function (tab, t) {
-      tab.setAttribute("aria-selected", t === index ? "true" : "false");
-    });
-    frames.forEach(function (f) {
-      var probe = new Image();
-      probe.src = f.src;
-    });
-  }
-
-  tabs.forEach(function (tab) {
-    tab.addEventListener("click", function () {
-      show(parseInt(tab.dataset.index, 10) || 0);
-    });
-  });
-  if (prev) prev.addEventListener("click", function () { show(index - 1); });
-  if (next) next.addEventListener("click", function () { show(index + 1); });
-
-  gallery.addEventListener("keydown", function (e) {
-    if (e.key === "ArrowLeft") { show(index - 1); }
-    if (e.key === "ArrowRight") { show(index + 1); }
-  });
+  initGallery(document.getElementById("gallery-reel"), "reelImage", "reelCounter", "reelCaption", deadmansReel, 1);
 })();
