@@ -68,6 +68,36 @@
     show(index);
   }
 
+  /* TECH WORKSHOP SIMULATOR 3D - store gallery */
+  var techWorkshop = [
+    {
+      src: "assets/techworkshop/01_workshop_overview.webp",
+      alt: "The workshop \u2014 a repair bench with tools, shelves of parts and the shop computer",
+      caption: "01 \u00b7 The workshop \u2014 bench, tools, parts and the shop computer"
+    },
+    {
+      src: "assets/techworkshop/02_device_open_screws.webp",
+      alt: "A device opened on the bench with its screws laid out",
+      caption: "02 \u00b7 Open the case \u2014 every screw matters"
+    },
+    {
+      src: "assets/techworkshop/03_parts_shelf.webp",
+      alt: "The parts shelf with replacement components",
+      caption: "03 \u00b7 Parts shelf \u2014 pull the right component"
+    },
+    {
+      src: "assets/techworkshop/04_shop_computer.webp",
+      alt: "The shop computer showing the work order",
+      caption: "04 \u00b7 Shop computer \u2014 read the work order"
+    },
+    {
+      src: "assets/techworkshop/05_customer_delivery.webp",
+      alt: "Handing the repaired device to the customer at the counter",
+      caption: "05 \u00b7 Delivery \u2014 hand it over and get paid"
+    }
+  ];
+  initGallery(document.getElementById("gallery-tw"), "twImage", "twCounter", "twCaption", techWorkshop, 0);
+
   /* SECTOR 09 - flagship gallery */
   var sector09 = [
     {
